@@ -11,6 +11,20 @@ url: "https://github.com/alexpospekhov/cosmos-egm-apple-silicon"
 license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-12-13"
+doi: "10.5281/zenodo.25154481"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25154481"
+    description: "Zenodo archive of v1.0.0 source code"
+  - type: doi
+    value: "10.5281/zenodo.25154480"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.57967/hf/12401"
+    description: "Hugging Face weights: Cosmos-Embed1-448p-Apple-Silicon-CoreAI"
+  - type: doi
+    value: "10.57967/hf/12402"
+    description: "Hugging Face weights: EGM-4B-Apple-Silicon-MLX"
 keywords:
   - apple-silicon
   - coreai
