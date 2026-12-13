@@ -1,0 +1,12 @@
+{
+  "architectures": ["CosmosEmbed1Hybrid"],
+  "model_type": "cosmos-embed1",
+  "base_model": "nvidia/Cosmos-Embed1-448p-anomaly-detection",
+  "runtime": "coreai",
+  "coreai_build": "3610.5.4",
+  "parameters": 1200000000,
+  "text_compute": "neural-engine",
+  "vision_compute": "gpu",
+  "image_size": 448,
+  "license": "nvidia-open-model-license"
+}

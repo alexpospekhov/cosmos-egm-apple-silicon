@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img">
+  <title>Cosmos-Embed1 &amp; EGM-4B on Apple Silicon</title>
+  <desc>Hybrid ANE + Core AI GPU physical embeddings and MLX 4-bit visual grounding on M3 Max.</desc>
+  <rect x="1" y="1" width="1198" height="388" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="48.0" y="34.0" width="262.0" height="32.0" rx="16.0" fill="#12261e" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="179.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#3fb950" text-anchor="middle">2 PHYSICAL VISION PORTS</text>
+  <rect x="324.0" y="34.0" width="232.0" height="32.0" rx="16.0" fill="#122138" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="440.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#58a6ff" text-anchor="middle">CORE AI + MLX 4-BIT</text>
+  <rect x="570.0" y="34.0" width="218.0" height="32.0" rx="16.0" fill="#2b2111" stroke="#d29922" stroke-width="1.2"/>
+  <text x="679.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#d29922" text-anchor="middle">0 CUDA · 0 PICKLE</text>
+  <text x="48.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#e6edf3" text-anchor="start">Cosmos-Embed1 &amp; EGM-4B on Apple Silicon</text>
+  <text x="48.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#8b949e" text-anchor="start">Hybrid ANE + Core AI GPU physical embeddings and MLX 4-bit visual grounding on M3 Max.</text>
+  <rect x="48" y="192" width="354" height="120" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="48" y="192" width="6" height="120" rx="3" fill="#3fb950"/>
+  <text x="70.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#3fb950" text-anchor="start">COSMOS TEXT ON ANE</text>
+  <text x="70.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="start">3.0 ms · 0% GPU</text>
+  <text x="70.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8b949e" text-anchor="start">Core AI FP16 · 49.04 dB SNR</text>
+  <rect x="422" y="192" width="354" height="120" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="422" y="192" width="6" height="120" rx="3" fill="#58a6ff"/>
+  <text x="444.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#58a6ff" text-anchor="start">COSMOS VISION ON GPU</text>
+  <text x="444.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="start">376.0 ms · 448p</text>
+  <text x="444.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8b949e" text-anchor="start">Core AI FP16 · cos 0.999975</text>
+  <rect x="796" y="192" width="354" height="120" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="796" y="192" width="6" height="120" rx="3" fill="#d29922"/>
+  <text x="818.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#d29922" text-anchor="start">EGM-4B MLX 4-BIT</text>
+  <text x="818.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="start">30-40 tok/s</text>
+  <text x="818.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8b949e" text-anchor="start">4.19 GB · KL 0.0016 · 4/4 NASA</text>
+  <rect x="48" y="330" width="1104" height="36" rx="10" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <circle cx="72" cy="348" r="6" fill="#3fb950"/>
+  <text x="86.0" y="354.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">ANE (0% GPU): Cosmos-Embed1 Text Tower</text>
+  <circle cx="456" cy="348" r="6" fill="#58a6ff"/>
+  <text x="470.0" y="354.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">Core AI GPU: Cosmos-Embed1 448p Vision</text>
+  <circle cx="844" cy="348" r="6" fill="#d29922"/>
+  <text x="858.0" y="354.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">MLX 4-bit GPU: EGM-4B (6.68 GB)</text>
+</svg>

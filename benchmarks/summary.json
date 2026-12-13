@@ -1,0 +1,46 @@
+{
+  "repository": "alexpospekhov/cosmos-egm-apple-silicon",
+  "host": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 16-core h15c ANE, 48 GB UMA",
+  "software": "macOS 27.3 RC, Core AI 1.0 GA (coreai-build 3610.5.4), Core ML 9, MLX 0.32.5",
+  "models_count": 2,
+  "hf_packages": [
+    "alexpospekhov/Cosmos-Embed1-448p-Apple-Silicon-CoreAI",
+    "alexpospekhov/EGM-4B-Apple-Silicon-MLX"
+  ],
+  "fp64_oracle": {
+    "precision": "IEEE-754 double (FP64)",
+    "audits": {
+      "CosmosEmbed1_text_ane": {
+        "numel": 768,
+        "snr_db": 49.043,
+        "psnr_db": 59.527,
+        "cos": 0.9999939,
+        "mae": 0.00010139563236558995,
+        "max_abs": 0.00041669048368930817
+      },
+      "CosmosEmbed1_vis_gpu": {
+        "numel": 768,
+        "snr_db": 43.009,
+        "psnr_db": 51.335,
+        "cos": 0.999975,
+        "mae": 0.0001995154527255257,
+        "max_abs": 0.000769592821598053
+      },
+      "EGM4B_mlx4bit_logprobs": {
+        "numel": 455808,
+        "snr_db": 27.899,
+        "psnr_db": 30.415,
+        "cos": 0.9997176,
+        "mae": 0.9821342806766221,
+        "max_abs": 4.1427154541015625
+      }
+    }
+  },
+  "real_data_end_to_end_verification": {
+    "egm4b_nasa_ksc_cleanroom": {
+      "input": "Public-domain NASA KSC cleanroom photo KSC-20160308-PH-SWW01_0027",
+      "mlx_4bit_avg_tps": 24.3,
+      "targets_localized": "4/4"
+    }
+  }
+}

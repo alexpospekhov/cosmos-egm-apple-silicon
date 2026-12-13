@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these Apple Silicon conversions, scripts, or benchmarks, please cite this repository and the original NVIDIA model papers."
+title: "NVIDIA Cosmos-Embed1 and EGM-4B on Apple Silicon"
+type: software
+authors:
+  - family-names: Pospekhov
+    given-names: Alex
+    orcid: "https://orcid.org/0009-0006-0382-4576"
+repository-code: "https://github.com/alexpospekhov/cosmos-egm-apple-silicon"
+url: "https://github.com/alexpospekhov/cosmos-egm-apple-silicon"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-13"
+keywords:
+  - apple-silicon
+  - coreai
+  - mlx
+  - apple-neural-engine
+  - cosmos
+  - egm-4b
+  - visual-grounding
+  - multimodal
+  - nvidia
+  - on-device-ai
