@@ -25,8 +25,7 @@ thumbnail: https://huggingface.co/alexpospekhov/Cosmos-Embed1-448p-Apple-Silicon
 <p align="center">
   <a href="https://github.com/alexpospekhov/cosmos-egm-apple-silicon">GitHub Code &amp; Scripts</a> |
   <a href="https://huggingface.co/collections/alexpospekhov/nvidia-cosmos-and-egm-on-apple-silicon-6b1e414471bfb89b06eb88f0">HF Collection</a> |
-  <a href="https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection">Base Model</a> |
-  <a href="https://huggingface.co/papers/2301.12597">Paper (arXiv:2301.12597)</a>
+  <a href="https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection">Base Model</a>
 </p>
 
 Hybrid Apple Core AI conversion of [nvidia/Cosmos-Embed1-448p-anomaly-detection](https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection), a 1.20B parameter EvaViTG 448p vision encoder with QFormer plus text encoder for industrial visual anomaly retrieval. The text tower runs 100% on the 16-core Apple Neural Engine at 3.01 ms median latency with 0% GPU usage, while the 1.0B vision branch runs on Apple Silicon Metal GPU.
