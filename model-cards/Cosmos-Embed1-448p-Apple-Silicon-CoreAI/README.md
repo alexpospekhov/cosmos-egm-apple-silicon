@@ -73,7 +73,7 @@ async def load_hybrid():
 asyncio.run(load_hybrid())
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [cosmos-egm-apple-silicon](https://github.com/alexpospekhov/cosmos-egm-apple-silicon).
+Run with USE_OS_COREAI=1 on M3 Max h15c, macOS 27.3+, and coreai-core 1.0.0. The text graph takes Float16 inputs_embeds [1, 64, 768] and attention_mask [1, 64] to emit text_proj [1, 768], while the vision graph takes Float16 frame_rgb [1, 3, 448, 448] to emit visual_proj [1, 768]. Standalone runners, benchmarks, and sibling ports live in [cosmos-egm-apple-silicon](https://github.com/alexpospekhov/cosmos-egm-apple-silicon).
 
 ## Limitations and what failed
 

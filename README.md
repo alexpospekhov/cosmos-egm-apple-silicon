@@ -65,7 +65,7 @@ USE_OS_COREAI=1 python3 ./examples/run_coreai_model.py \
   --compute gpu
 ```
 
-Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Python 3.12 with `mlx-vlm` 0.8.4 (macOS 15+, 16 GB+ unified memory for EGM-4B) or `coreai-core` 1.0.0 (macOS 27.3+ for Cosmos-Embed1 `.h15c.aimodelc` bundles).
+Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Python 3.12 with mlx-vlm 0.8.4 (macOS 15+, 16 GB+ unified memory for EGM-4B) or coreai-core 1.0.0 (precompiled for M3 Max h15c on macOS 27.3+ for Cosmos-Embed1 `.h15c.aimodelc` bundles).
 
 ## Live visual grounding output
 
@@ -87,7 +87,7 @@ Run end-to-end on public-domain NASA Kennedy Space Center cleanroom photograph `
 
 - `transformers` 5.27 meta-init buffer zeroing: non-persistent `normalization_mean` and `normalization_std` buffers in Cosmos-Embed1 silently initialized to zero during upstream load, causing division-by-zero NaNs across all vision embeddings until restored explicitly before Core AI export.
 - End-to-end wall latency of `<think>` grounding: because upstream EGM-4B emits chain-of-thought `<think>` tokens before final JSON coordinates, total grounding latency spans 5.61 to 10.96 s per query despite 30.0 to 40.0 tok/s token generation speed.
-- Single-device ANE placement for Cosmos vision: keeping the 448p spatiotemporal video encoder on Core AI Metal GPU delivers 0.999975 cosine without hitting ANE SRAM tiling limits.
+- Single-device ANE placement for Cosmos vision: compiling the 1.0B EvaViTG vision tower for ANE failed offline ANE compilation (`ANECCompileOffline`); placing the 448p vision branch on Core AI Metal GPU compiles in 46.8 s at 0.999975 cosine and 43.01 dB SNR.
 
 ## Licenses
 

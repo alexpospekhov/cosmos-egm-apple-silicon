@@ -40,7 +40,7 @@ Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS
 | Peak Metal memory | 6.68 GB | Down 32% vs 9.77 GB BF16 |
 | Mean KL vs BF16 | 0.001629 | 455,808 logprobs, 3/3 top-1 |
 
-Full 455,808-element logprob cosine vs upstream BF16 is 0.999718 at 27.90 dB SNR, with per-prompt KL of 0.00158, 0.00210, and 0.00121. On a real public-domain NASA KSC cleanroom photograph using the official referring-expression prompt format, EGM-4B locates all 4 targets cleanly at 24.3 tok/s average decode speed.
+Full 455,808-element logprob cosine vs upstream BF16 is 0.999718 at 27.90 dB SNR, with per-prompt KL of 0.00158, 0.00210, and 0.00121. On public-domain NASA KSC cleanroom photograph KSC-20160308-PH-SWW01_0027 using the official referring-expression prompt format, EGM-4B locates 4/4 targets at 24.3 tok/s average decode speed.
 
 <img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 <img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
@@ -57,7 +57,7 @@ shasum -a 256 -c SHA256SUMS
 python3 -m mlx_vlm.generate \
   --model ./EGM-4B-Apple-Silicon-MLX \
   --image ./page.png \
-  --prompt "Locate the main figure caption and return JSON bbox_2d."
+  --prompt "Please provide the bounding box coordinate of the region this sentence describes: the main chart."
 ```
 
 Standalone runners, benchmarks, and sibling ports live in [cosmos-egm-apple-silicon](https://github.com/alexpospekhov/cosmos-egm-apple-silicon).
