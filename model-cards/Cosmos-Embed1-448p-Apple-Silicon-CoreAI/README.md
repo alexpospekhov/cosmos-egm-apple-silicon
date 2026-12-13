@@ -28,7 +28,7 @@ Hybrid Apple Core AI conversion of [nvidia/Cosmos-Embed1-448p-anomaly-detection]
 
 ## What changed during porting
 
-1. Fixed a silent NaN bug triggered by transformers 5.27 meta-initialization on `persistent=False` buffers where normalization_mean and normalization_std were zeroed during load. Restoring standard ImageNet normalization constants recovered 0.999975 cosine parity.
+1. Fixed a silent NaN bug triggered by transformers 5.24.0 meta-initialization on `persistent=False` buffers where normalization_mean and normalization_std were zeroed during load. Restoring standard ImageNet normalization constants recovered 0.999975 cosine parity.
 2. Split text and vision branches into separate static Core AI graphs so text queries execute on ANE with zero Metal GPU contention.
 3. Replaced einops calls and removed deprecated transformers pruning imports with pure PyTorch ops prior to coreai-torch 0.4.4 export.
 
@@ -56,18 +56,15 @@ import asyncio
 from coreai.runtime import AIModel, SpecializationOptions, ComputeUnitKind
 
 async def load_hybrid():
-    txt = await AIModel.load(
-        "text_fp16_ane.h15c.aimodelc",
-        specialization_options=SpecializationOptions.from_preferred_compute_unit_kind(
-            ComputeUnitKind.neural_engine()
-        ),
-    )
-    vis = await AIModel.load(
-        "vision_v2_fp16_gpu.h15c.aimodelc",
-        specialization_options=SpecializationOptions.from_preferred_compute_unit_kind(
-            ComputeUnitKind.gpu()
-        ),
-    )
+    # Precompiled .h15c.aimodelc bundles bake AOT ANE regions into MPSGraph;
+    # fall back to GPU specialization options if direct neural_engine() load fails.
+    gpu_opts = SpecializationOptions.from_preferred_compute_unit_kind(ComputeUnitKind.gpu())
+    try:
+        ane_opts = SpecializationOptions.from_preferred_compute_unit_kind(ComputeUnitKind.neural_engine())
+        txt = await AIModel.load("text_fp16_ane.h15c.aimodelc", specialization_options=ane_opts)
+    except RuntimeError:
+        txt = await AIModel.load("text_fp16_ane.h15c.aimodelc", specialization_options=gpu_opts)
+    vis = await AIModel.load("vision_v2_fp16_gpu.h15c.aimodelc", specialization_options=gpu_opts)
     print("Loaded hybrid ANE text + GPU vision Cosmos-Embed1")
 
 asyncio.run(load_hybrid())

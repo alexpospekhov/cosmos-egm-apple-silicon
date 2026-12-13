@@ -80,12 +80,12 @@ Run end-to-end on public-domain NASA Kennedy Space Center cleanroom photograph `
 ## Porting techniques
 
 1. Hybrid ANE plus GPU tower placement for Cosmos-Embed1: isolating the compact text tower on 100% ANE (3.0 ms) and specializing the heavy 448p spatiotemporal vision tower on Metal GPU (376.0 ms) keeps query embedding latency negligible without triggering ANE vision stalls.
-2. Explicit ImageNet normalization buffer restoration: restoring non-persistent `normalization_mean` and `normalization_std` buffers before tracing eliminates silent NaN vision embeddings introduced under `transformers` 5.27 meta initialization.
+2. Explicit ImageNet normalization buffer restoration: restoring non-persistent `normalization_mean` and `normalization_std` buffers before tracing eliminates silent NaN vision embeddings introduced under `transformers` 5.24.0 meta initialization.
 3. Standard MLX 4-bit safetensors packaging for EGM-4B: quantizing the Qwen3-VL-4B-Thinking derived checkpoint to 4-bit MLX preserves exact next-token logprob alignment (0.001629 mean KL across 455,808 logprobs) while fitting comfortably on 16 GB Apple Silicon Macs.
 
 ## What failed
 
-- `transformers` 5.27 meta-init buffer zeroing: non-persistent `normalization_mean` and `normalization_std` buffers in Cosmos-Embed1 silently initialized to zero during upstream load, causing division-by-zero NaNs across all vision embeddings until restored explicitly before Core AI export.
+- `transformers` 5.24.0 meta-init buffer zeroing: non-persistent `normalization_mean` and `normalization_std` buffers in Cosmos-Embed1 silently initialized to zero during upstream load, causing division-by-zero NaNs across all vision embeddings until restored explicitly before Core AI export.
 - End-to-end wall latency of `<think>` grounding: because upstream EGM-4B emits chain-of-thought `<think>` tokens before final JSON coordinates, total grounding latency spans 5.61 to 10.96 s per query despite 30.0 to 40.0 tok/s token generation speed.
 - Single-device ANE placement for Cosmos vision: compiling the 1.0B EvaViTG vision tower for ANE failed offline ANE compilation (`ANECCompileOffline`); placing the 448p vision branch on Core AI Metal GPU compiles in 46.8 s at 0.999975 cosine and 43.01 dB SNR.
 
