@@ -1,16 +1,10 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img src="./assets/hero-light.svg" width="100%" alt="NVIDIA Cosmos-Embed1 and EGM-4B on Apple Silicon: hybrid Core AI ANE + GPU embeddings and MLX 4-bit visual grounding">
-  </picture>
-</p>
+# NVIDIA Cosmos-Embed1 and EGM-4B on Apple Silicon
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Apple_Silicon-M3_Max_48_GB-000000?style=flat&logo=apple&logoColor=white" alt="Apple Silicon M3 Max">
-  <img src="https://img.shields.io/badge/runtimes-Core_AI_ANE%2BGPU_%7C_MLX_4bit-0969da?style=flat" alt="Core AI ANE plus GPU and MLX 4-bit">
-  <img src="https://img.shields.io/badge/weights-zero_CUDA_%C2%B7_zero_pickle-1a7f37?style=flat" alt="Zero CUDA and zero pickle">
-  <a href="https://huggingface.co/alexpospekhov"><img src="https://img.shields.io/badge/Hugging_Face-2_Vision_Ports-ffd21e?style=flat&logo=huggingface&logoColor=000" alt="Hugging Face Vision Ports"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2563EB?style=flat-square" alt="Apache 2.0 License"></a>
+  <img src="https://img.shields.io/badge/runtimes-Core%20AI%20%7C%20MLX%204--bit-0969DA?style=flat-square" alt="Runtimes: Core AI and MLX 4-bit">
+  <img src="https://img.shields.io/badge/platform-Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white" alt="Apple Silicon">
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-cosmos-and-egm-on-apple-silicon-6b1e414471bfb89b06eb88f0"><img src="https://img.shields.io/badge/Hugging%20Face-Cosmos%20%26%20EGM%20Collection-F59E0B?style=flat-square" alt="Hugging Face Cosmos and EGM Collection"></a>
 </p>
 
 <p align="center">
@@ -22,11 +16,17 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-# NVIDIA Cosmos-Embed1 and EGM-4B on Apple Silicon
+---
 
-Native Apple Silicon ports of two NVIDIA physical vision and visual grounding models: Cosmos-Embed1-448p for video-text physical anomaly retrieval and EGM-4B for grounded visual reasoning with bounding-box coordinates. Both packages run locally on Apple Silicon with zero CUDA extensions, zero pickle weight files, and no `trust_remote_code` execution.
+Native Apple Silicon ports of two NVIDIA physical vision models: Cosmos-Embed1-448p for spatiotemporal video-text retrieval, and EGM-4B for grounded visual reasoning with bounding-box coordinates. Both packages ship as standard safetensors or compiled Core AI bundles without `trust_remote_code`.
 
-Cosmos-Embed1-448p splits cleanly across Apple Silicon hardware: its text encoder runs 100% on the 16-core Apple Neural Engine in 3.0 ms with 0% GPU usage, while its 448p spatiotemporal vision tower runs on Apple Core AI Metal GPU in 376.0 ms. EGM-4B runs in 4-bit Apple MLX at 30 to 40 tok/s, cutting peak Metal memory by 32% vs BF16 while holding 0.001629 mean KL divergence across 455,808 next-token logprobs.
+Cosmos-Embed1-448p splits cleanly across Apple Silicon hardware: its text encoder stays 100% on the 16-core Apple Neural Engine in 3.0 ms (0% GPU), while the 1.0B EvaViTG 448p spatiotemporal vision tower runs on Core AI Metal GPU in 376.0 ms after restoring ImageNet normalization buffers dropped during `transformers` meta initialization. EGM-4B runs in 4-bit MLX at 30 to 40 tok/s, cutting peak Metal memory by 32% vs BF16 (6.68 GB vs 9.77 GB) while holding 0.001629 mean KL across 455,808 next-token logprobs.
+
+<p align="center">
+  <img src="./assets/showcase-egm4b-nasa-grounding.png" width="100%" alt="Live EGM-4B MLX 4-bit visual grounding on a public-domain NASA KSC cleanroom photograph locating four targets">
+</p>
+
+*Live EGM-4B MLX 4-bit relational visual grounding on public-domain NASA KSC cleanroom photo `KSC-20160308-PH-SWW01_0027` (4/4 non-overlapping referring-expression targets, 24.3 tok/s mean decode on M3 Max).*
 
 ## Models
 
@@ -71,11 +71,7 @@ Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Pyt
 
 ### Public-domain NASA cleanroom grounding: EGM-4B (MLX 4-bit)
 
-Run end-to-end on public-domain NASA Kennedy Space Center cleanroom photograph `KSC-20160308-PH-SWW01_0027` using the official NVIDIA referring-expression prompt format. EGM-4B MLX 4-bit localizes 4/4 non-overlapping targets cleanly at 24.3 tok/s mean decode speed (range 13.8 to 34.1 tok/s across 4 longer referring-expression queries, vs 30.0 to 40.0 tok/s on shorter document prompts) with zero pickle files and zero remote code.
-
-<p align="center">
-  <img src="./assets/showcase-egm4b-nasa-grounding.png" width="100%" alt="Live EGM-4B MLX 4-bit visual grounding on a public-domain NASA KSC cleanroom photograph locating four targets">
-</p>
+In the live NASA Kennedy Space Center cleanroom test shown at the top (`KSC-20160308-PH-SWW01_0027`, official NVIDIA referring-expression prompt format), EGM-4B MLX 4-bit localizes 4/4 non-overlapping targets at 24.3 tok/s mean decode speed (range 13.8 to 34.1 tok/s across 4 longer referring-expression queries, vs 30.0 to 40.0 tok/s on shorter document prompts) without remote code execution.
 
 ## Porting techniques
 

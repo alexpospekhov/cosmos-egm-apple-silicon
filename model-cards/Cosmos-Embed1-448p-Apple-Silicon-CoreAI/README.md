@@ -23,8 +23,8 @@ thumbnail: https://huggingface.co/alexpospekhov/Cosmos-Embed1-448p-Apple-Silicon
 # Cosmos-Embed1-448p anomaly detection on Apple Silicon
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/cosmos-egm-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-cosmos-and-egm-on-apple-silicon-6b1e414471bfb89b06eb88f0">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/cosmos-egm-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-cosmos-and-egm-on-apple-silicon-6b1e414471bfb89b06eb88f0">Collection</a> |
   <a href="https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection">Base Model</a>
 </p>
 
@@ -32,9 +32,6 @@ Hybrid Apple Core AI conversion of [nvidia/Cosmos-Embed1-448p-anomaly-detection]
 
 <img class="block dark:hidden" src="./assets/chart-cosmos-hybrid-light.svg" alt="Cosmos-Embed1-448p hybrid 100% ANE text tower (3.01 ms) and Metal GPU 448p vision tower (376.0 ms) on M3 Max" />
 <img class="hidden dark:block" src="./assets/chart-cosmos-hybrid-dark.svg" alt="Cosmos-Embed1-448p hybrid 100% ANE text tower (3.01 ms) and Metal GPU 448p vision tower (376.0 ms) on M3 Max" />
-
-<img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
-<img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 
 ## What changed during porting
 
@@ -87,7 +84,7 @@ Run with USE_OS_COREAI=1 on M3 Max h15c, macOS 27.3+, and coreai-core 1.0.0. The
 - Compiling the 1.0B EvaViTG vision tower for the Apple Neural Engine failed offline ANE compilation when ANECCompileOffline exceeded compiler limits; running the 448p vision branch on Metal GPU compiles cleanly at 43.01 dB SNR.
 - Input resolution is static at 448x448.
 - `text_fp16_ane.h15c.aimodelc` expects host-side FP16 `inputs_embeds` (`[1, 64, 768]`); supply the token embedding table from [nvidia/Cosmos-Embed1-448p-anomaly-detection](https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection) when encoding raw text strings.
-- Ships compiled Core AI .h15c.aimodelc packages, tokenizer JSON, and `vocab.txt` only; zero pickle files.
+- Ships compiled Core AI .h15c.aimodelc packages, tokenizer JSON, and `vocab.txt` with SHA256SUMS verification.
 
 ## Credits and license
 
