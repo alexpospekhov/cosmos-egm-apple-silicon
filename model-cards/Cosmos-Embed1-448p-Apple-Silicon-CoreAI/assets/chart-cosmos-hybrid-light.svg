@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img">
+  <title>NVIDIA Cosmos-Embed1-448p Hybrid ANE + Metal GPU Architecture on M3 Max</title>
+  <desc>Measured dual-tower placement for Cosmos-Embed1-448p: Text Tower at 3.01 ms on 100% ANE (cos 0.999994) and 448p Vision Tower at 376.0 ms on Metal GPU (cos 0.999975).</desc>
+  <rect x="1" y="1" width="1198" height="428" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="48" y="54" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1f2328">Cosmos-Embed1-448p: Hybrid ANE Text + Metal GPU Vision</text>
+  <text x="48" y="86" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#57606a">1.20B physical-AI dual encoder · Split across Apple Neural Engine and 40-core Metal GPU (zero CUDA)</text>
+
+  <!-- Left Tower: Text on ANE -->
+  <rect x="48" y="112" width="538" height="252" rx="12" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5"/>
+  <rect x="48" y="112" width="8" height="252" rx="4" fill="#1a7f37"/>
+  <rect x="76" y="132" width="234" height="30" rx="15" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="193" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#1a7f37" text-anchor="middle">TEXT TOWER · 100% ANE</text>
+  <text x="76" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="36" font-weight="700" fill="#1f2328">3.01 ms median</text>
+  <text x="76" y="236" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" fill="#57606a">p10 2.62 ms · 171.8 MB bundle · 1 ANE region · 0% GPU</text>
+  <rect x="76" y="256" width="484" height="88" rx="10" fill="#eef2f6" stroke="#d0d7de" stroke-width="1"/>
+  <text x="92" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1a7f37">FP64 Parity: cos 0.999994 · 49.04 dB SNR</text>
+  <text x="92" y="310" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">Input: inputs_embeds (1x64x768 FP16) -&gt; 768d text_proj</text>
+  <text x="92" y="332" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">MAE 1.01e-4 · max_abs 4.17e-4 vs PyTorch FP32</text>
+
+  <!-- Right Tower: Vision on Metal GPU -->
+  <rect x="614" y="112" width="538" height="252" rx="12" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+  <rect x="614" y="112" width="8" height="252" rx="4" fill="#0969da"/>
+  <rect x="642" y="132" width="276" height="30" rx="15" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+  <text x="780" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0969da" text-anchor="middle">448p VISION · METAL GPU</text>
+  <text x="642" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="36" font-weight="700" fill="#1f2328">376.0 ms median</text>
+  <text x="642" y="236" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" fill="#57606a">p10 345.5 ms · 2.19 GB bundle · 1.24 GB phys_footprint</text>
+  <rect x="642" y="256" width="484" height="88" rx="10" fill="#eef2f6" stroke="#d0d7de" stroke-width="1"/>
+  <text x="658" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#0969da">FP64 Parity: cos 0.999975 · 43.01 dB SNR</text>
+  <text x="658" y="310" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">Input: 8-frame 448x448 clip -&gt; 768d visual_proj</text>
+  <text x="658" y="332" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">Calibrated FP16 avoids ANE SRAM spill &amp; FP16 NaN</text>
+
+  <text x="48" y="402" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#57606a">Measured on Apple M3 Max 48 GB UMA (macOS 27.3 RC, Core AI 1.0 GA). Receipts: e007 &amp; FP64 oracle e009c.</text>
+</svg>

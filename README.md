@@ -50,7 +50,7 @@ hf download alexpospekhov/EGM-4B-Apple-Silicon-MLX --local-dir ./EGM-4B-Apple-Si
 (cd ./EGM-4B-Apple-Silicon-MLX && shasum -a 256 -c SHA256SUMS)
 python3 ./examples/run_egm4b_mlx.py \
   --model-dir ./EGM-4B-Apple-Silicon-MLX \
-  --image ./page.png \
+  --image ./assets/showcase-egm4b-nasa-grounding.png \
   --prompt "Please provide the bounding box coordinate of the region this sentence describes: the main chart."
 ```
 
@@ -71,7 +71,7 @@ Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Pyt
 
 ### Public-domain NASA cleanroom grounding: EGM-4B (MLX 4-bit)
 
-Run end-to-end on public-domain NASA Kennedy Space Center cleanroom photograph `KSC-20160308-PH-SWW01_0027` using the official NVIDIA referring-expression prompt format. EGM-4B MLX 4-bit localizes 4/4 non-overlapping targets cleanly at 24.3 tok/s average decode speed with zero pickle files and zero remote code.
+Run end-to-end on public-domain NASA Kennedy Space Center cleanroom photograph `KSC-20160308-PH-SWW01_0027` using the official NVIDIA referring-expression prompt format. EGM-4B MLX 4-bit localizes 4/4 non-overlapping targets cleanly at 24.3 tok/s mean decode speed (range 13.8 to 34.1 tok/s across 4 longer referring-expression queries, vs 30.0 to 40.0 tok/s on shorter document prompts) with zero pickle files and zero remote code.
 
 <p align="center">
   <img src="./assets/showcase-egm4b-nasa-grounding.png" width="100%" alt="Live EGM-4B MLX 4-bit visual grounding on a public-domain NASA KSC cleanroom photograph locating four targets">
@@ -80,13 +80,14 @@ Run end-to-end on public-domain NASA Kennedy Space Center cleanroom photograph `
 ## Porting techniques
 
 1. Hybrid ANE plus GPU tower placement for Cosmos-Embed1: isolating the compact text tower on 100% ANE (3.0 ms) and specializing the heavy 448p spatiotemporal vision tower on Metal GPU (376.0 ms) keeps query embedding latency negligible without triggering ANE vision stalls.
-2. Explicit ImageNet normalization buffer restoration: restoring non-persistent `normalization_mean` and `normalization_std` buffers before tracing eliminates silent NaN vision embeddings introduced under `transformers` 5.24.0 meta initialization.
+2. Explicit ImageNet normalization buffer restoration: restoring non-persistent `normalization_mean` and `normalization_std` buffers before tracing eliminates silent NaN vision embeddings introduced under `transformers` 5.27.0 meta initialization.
 3. Standard MLX 4-bit safetensors packaging for EGM-4B: quantizing the Qwen3-VL-4B-Thinking derived checkpoint to 4-bit MLX preserves exact next-token logprob alignment (0.001629 mean KL across 455,808 logprobs) while fitting comfortably on 16 GB Apple Silicon Macs.
 
 ## What failed
 
-- `transformers` 5.24.0 meta-init buffer zeroing: non-persistent `normalization_mean` and `normalization_std` buffers in Cosmos-Embed1 silently initialized to zero during upstream load, causing division-by-zero NaNs across all vision embeddings until restored explicitly before Core AI export.
+- `transformers` 5.27.0 meta-init buffer zeroing: non-persistent `normalization_mean` and `normalization_std` buffers in Cosmos-Embed1 silently initialized to zero during upstream load, causing division-by-zero NaNs across all vision embeddings until restored explicitly before Core AI export.
 - End-to-end wall latency of `<think>` grounding: because upstream EGM-4B emits chain-of-thought `<think>` tokens before final JSON coordinates, total grounding latency spans 5.61 to 10.96 s per query despite 30.0 to 40.0 tok/s token generation speed.
+- Host-side Cosmos text embeddings: `text_fp16_ane.h15c.aimodelc` expects FP16 `inputs_embeds` (`[1, 64, 768]`) from the upstream token embedding table in `nvidia/Cosmos-Embed1-448p-anomaly-detection`.
 - Single-device ANE placement for Cosmos vision: compiling the 1.0B EvaViTG vision tower for ANE failed offline ANE compilation (`ANECCompileOffline`); placing the 448p vision branch on Core AI Metal GPU compiles in 46.8 s at 0.999975 cosine and 43.01 dB SNR.
 
 ## Licenses
