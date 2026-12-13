@@ -1,0 +1,33 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "cosmos-egm-apple-silicon",
+  "description": "Native Apple Silicon ports of NVIDIA Cosmos-Embed1-448p (Core AI ANE + GPU) and EGM-4B (MLX 4-bit) for physical vision and grounding.",
+  "codeRepository": "https://github.com/alexpospekhov/cosmos-egm-apple-silicon",
+  "url": "https://github.com/alexpospekhov/cosmos-egm-apple-silicon",
+  "version": "1.0.0",
+  "datePublished": "2026-12-13",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0006-0382-4576",
+      "givenName": "Alex",
+      "familyName": "Pospekhov",
+      "url": "https://alexpospekhov.com"
+    }
+  ],
+  "keywords": [
+    "apple-silicon",
+    "apple-neural-engine",
+    "coreai",
+    "mlx",
+    "cosmos",
+    "egm-4b",
+    "multimodal",
+    "visual-grounding"
+  ]
+}
